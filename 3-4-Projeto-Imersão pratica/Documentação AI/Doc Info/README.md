@@ -1,96 +1,111 @@
-Perfeito! Recebi o enunciado do novo projeto.
+Projeto — 3-4-Projeto-Imersão pratica
+Formatador e Validador de Telefones
 
-Antes de analisar os códigos, vamos entender o que o exercício está solicitando.
+O objetivo deste projeto é desenvolver um programa em Java capaz de receber números de telefone digitados pelo usuário, identificar seu tipo, verificar se são válidos e retornar os números no formato correto.
 
-Projeto — Hierarquia de Classes para Relógios
-O objetivo é desenvolver uma estrutura de classes Java utilizando principalmente Herança, Encapsulamento e Polimorfismo.
+1. O que o programa deverá fazer?
+O programa deverá reconhecer quatro padrões de telefone:
 
-1. Classe pai (superclasse)
-Deverá possuir:
+Tipo
 
-hora
+Quantidade
 
-minuto
+Formato
 
-segundo
+Fixo sem DDD
 
-Getters e setters para os três atributos.
+8 dígitos
 
-Um método que retorne o horário no formato HH:MM:SS.
+xxxx-xxxx
 
-Um método que receba outro relógio, extraia suas informações e atualize o horário do objeto que recebeu os dados.
+Fixo com DDD
 
+10 dígitos
 
+(xx)xxxx-xxxx
 
-2. Duas classes filhas
+Celular sem DDD
 
+9 dígitos
 
-Classe pai — Relógio--------------  Hora, minuto, segundo e métodos comuns.
+xxxxx-xxxx
 
-Relógio Brasileiro-------------- Formato de 24 horas (00 a 23).
+Celular com DDD
 
-Relógio Americano-------------- Formato de 12 horas (01 a 12).
+11 dígitos
 
+(xx)xxxxx-xxxx
 
+2. Requisitos do projeto
+O programa deverá ser capaz de:
 
-3. Regras importantes do funcionamento
-Propriedade
+1. Identificar números sem formatação
 
-Relógio brasileiro
+Receber somente números e identificar se correspondem a telefone fixo ou celular, com ou sem DDD.
 
-Relógio americano
+2. Validar a quantidade de números
 
-Hora
+Se a entrada possuir uma quantidade diferente dos padrões aceitos, informar que o número é inválido.
 
-0 a 23
+3. Reconhecer números já formatados
 
-1 a 12
+Se o usuário informar um telefone que já esteja formatado corretamente, mantê-lo como está e informar se é fixo ou celular.
 
-Minuto
+4. Corrigir máscaras incorretas
 
-0 a 59
+Se o telefone possuir uma formatação incorreta, mas contiver uma quantidade válida de dígitos, corrigir sua apresentação.
 
-0 a 59
+5. Identificar entradas com caracteres variados
 
-Segundo
+Se o usuário digitar números misturados com espaços, pontos, traços, parênteses ou outros caracteres, o programa deverá verificar se consegue extrair uma sequência válida de números.
 
-0 a 59
+Se conseguir, deverá identificar e formatar o telefone. Caso contrário, deverá informar que a entrada é inválida.
 
-0 a 59
+3. Exemplos de funcionamento
+Entrada do usuário
 
-Exibição
+Resultado esperado
 
-HH:MM:SS
+12345678
 
-HH:MM:SS
+1234-5678 — Fixo
 
-O relógio americano também precisará tratar a conversão entre os formatos de 12 e 24 horas.
+1198765432
 
+(11)9876-5432 — Fixo
 
+987654321
 
-4. O que vamos observar na análise
-Quando você enviar os arquivos, vou verificar:
+98765-4321 — Celular
 
-Se a herança foi implementada corretamente.
+11987654321
 
-Se os atributos estão encapsulados.
+(11)98765-4321 — Celular
 
-Se os getters e setters respeitam as regras do relógio.
+(11) 98765-4321
 
-Se o método de formatação retorna HH:MM:SS.
+Mantém a formatação
 
-Se o método de atualização entre relógios funciona independentemente da implementação recebida.
+12345
 
-Se as duas classes filhas respeitam suas respectivas regras de horário.
+Número inválido
 
-Por enquanto, não vamos escrever código nem documentação.
+4. O que vamos praticar em Java?
+Durante o desenvolvimento, teremos contato com:
 
-Primeiro quero analisar o projeto que você realmente desenvolveu, comparando-o com o enunciado.
+String — manipulação de textos.
 
-Pode mandar a primeira classe.
+Scanner — recebimento de dados.
 
-Se quiser, posso:
+replaceAll() — remoção de caracteres.
 
-Envie a definição da superclasse Relógio com atributos e métodos básicos
-Mostre a implementação da classe Relógio Brasileiro com validações específicas
-Apresente o código da classe Relógio Americano com conversão entre formatos 12 e 24 horas
+if / else — condições e validações.
+
+length() — contagem de caracteres.
+
+Métodos — organização do código.
+
+Expressões regulares — identificação de padrões.
+
+5. Resultado esperado
+Ao terminar, teremos um programa que recebe entradas variadas, identifica telefones fixos e celulares, valida os números e corrige automaticamente suas formatações.
