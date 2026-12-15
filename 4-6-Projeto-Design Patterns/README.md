@@ -1,56 +1,60 @@
-# 🚀 Projeto Java — Relógios
+# 🚀 Projeto Java — Ranking de Games
 
 Projeto desenvolvido durante os estudos de Java na plataforma DIO.
 
 ---
 
-# 🕒 Relógios — Conversão de Horários
+# 🎮 Ranking de Games — Cadastro e Classificação de Participantes
 
 > [!TIP]
 > **Descrição**
 >
-> Desenvolvimento de uma aplicação em Java para representar relógios brasileiro e americano, permitindo trabalhar com diferentes formatos de horário e realizar a conversão entre eles.
+> Desenvolvimento de uma aplicação Java para cadastrar participantes, registrar as plataformas e os modelos ou serviços utilizados e gerar rankings por plataforma, modelo/serviço e estado.
 
 > [!TIP]
 > **Objetivo**
 >
-> Aplicar conceitos de Programação Orientada a Objetos (POO), utilizando herança, abstração, encapsulamento, sobrescrita de métodos e validação de dados.
+> Aplicar conceitos de Programação Orientada a Objetos (POO), desenvolvimento de APIs REST, persistência de dados e integração com serviços externos.
 >
-> O projeto também tem como finalidade implementar a conversão entre o formato brasileiro de 24 horas e o formato americano de 12 horas, com indicação AM/PM.
+> O sistema também consulta automaticamente o estado do participante por meio do CEP, utilizando a API ViaCEP.
 
 > [!TIP]
 > **Tecnologias e Recursos**
 >
 > - Java 21
-> - IntelliJ IDEA
-> - Programação Orientada a Objetos (POO)
-> - Classes abstratas e herança
-> - Encapsulamento e sobrescrita de métodos
-> - Estrutura `switch` com Pattern Matching
-> - API `java.time.LocalTime`
+> - Spring Boot
+> - Maven
+> - Spring Data JPA e Hibernate
+> - Banco de dados H2
+> - OpenFeign e API ViaCEP
+> - Swagger / OpenAPI
+> - Streams e Collectors
 
 > [!IMPORTANT]
 > **Estrutura do Projeto**
 >
-> O projeto está organizado em quatro classes:
+> O projeto está organizado em dez classes principais:
 >
-> - `Clock.java` — classe abstrata responsável pela estrutura básica dos relógios, atributos, validações e formatação do horário.
-> - `BRLClock.java` — representa o relógio brasileiro, utilizando o formato de 24 horas.
-> - `USClock.java` — representa o relógio americano, utilizando o formato de 12 horas e os indicadores AM/PM.
-> - `Main.java` — executa a aplicação, obtém o horário atual do sistema e apresenta os horários nos dois formatos.
+> - `Application.java` — inicialização da aplicação.
+> - `Participante.java` — entidade dos participantes.
+> - `Plataforma.java` — plataformas e modelos ou serviços.
+> - `ParticipanteRepository.java` — acesso ao banco de dados.
+> - `ParticipanteService.java` — regras de cadastro e consulta.
+> - `ParticipanteController.java` — endpoints dos participantes.
+> - `Endereco.java` — dados retornados pelo ViaCEP.
+> - `ViaCepClient.java` — integração para consulta de CEP.
+> - `RankingService.java` — cálculo e organização dos rankings.
+> - `RankingController.java` — endpoints dos rankings.
 
 > [!IMPORTANT]
 > **Resultados e Aprendizados**
 >
-> - Implementação de uma classe abstrata para definir características comuns aos relógios.
-> - Aplicação de herança para especializar os formatos brasileiro e americano.
-> - Utilização de encapsulamento e validação de horas, minutos e segundos.
-> - Implementação da conversão entre os formatos de 24 e 12 horas.
-> - Tratamento das conversões de meia-noite e meio-dia.
-> - Utilização de `LocalTime.now()` para obter o horário atual do sistema.
-> - Integração e execução das quatro classes no IntelliJ IDEA.
+> - Cadastro, consulta e exclusão de participantes.
+> - Persistência de dados no H2.
+> - Integração com a API ViaCEP para preenchimento do estado.
+> - Implementação dos rankings por plataforma, modelo/serviço e estado.
+> - Testes dos endpoints pelo Swagger, com respostas HTTP 200.
 >
-> **Resultado:** aplicação executada e testada com sucesso no ambiente de desenvolvimento.
-
-## 🛠️ OBS:
-TODOS 5 PROJETOS ESTÃO EM FORMATO MHTML..NESTE CASO TEM PUXAR PARA PRA LEITURA DOS CODIGOS.
+> **Resultado:** backend desenvolvido e testado com sucesso, com cadastro de participantes, integração ViaCEP e os três endpoints de ranking funcionando corretamente.
+>
+> **Próxima etapa:** desenvolvimento do painel visual utilizando HTML, CSS, JavaScript e Chart.js.
