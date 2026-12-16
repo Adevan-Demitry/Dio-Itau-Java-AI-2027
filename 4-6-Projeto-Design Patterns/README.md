@@ -57,4 +57,4 @@ Projeto desenvolvido durante os estudos de Java na plataforma DIO.
 >
 > **Resultado:** backend desenvolvido e testado com sucesso, com cadastro de participantes, integração ViaCEP e os três endpoints de ranking funcionando corretamente.
 >
-> **Próxima etapa:** desenvolvimento do painel visual utilizando HTML, CSS, JavaScript e Chart.js.
+> **Próxima etapa:** desenvolvimento do painel visual utilizando HTML, CSS, JavaScript e Chart.js.Vou Finalizar quando terminar os estudos!
